@@ -23,12 +23,3 @@ A simple AI Voice Assistant built using Python and Streamlit.
 ```bash
 streamlit run streamlit_app.py
 
----
-
-# Update `.gitignore`
-
-```text
-.venv/
-__pycache__/
-.env
-audio/
