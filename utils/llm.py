@@ -35,7 +35,7 @@ Rules:
             }
         ],
         temperature=0.6,
-        max_tokens=80
+        max_tokens=50
     )
 
     return response.choices[0].message.content
