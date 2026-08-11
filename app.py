@@ -1,6 +1,4 @@
-import tempfile
-
-from flask import Flask, render_template, request, jsonify, send_file
+from flask import Flask, render_template, request, jsonify
 import os
 
 from utils.speech import speech_to_text
@@ -9,6 +7,7 @@ from utils.tts import speak
 
 app = Flask(__name__)
 
+
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -16,51 +15,61 @@ def home():
 
 @app.route("/chat", methods=["POST"])
 def chat():
-    import traceback
 
     try:
-        print("STEP 1")
+        # Check if audio was received
+        if "audio" not in request.files:
+            return jsonify({
+                "error": "No audio file received."
+            }), 400
 
         audio = request.files["audio"]
-        print("STEP 2")
 
-        import tempfile
+        # Vercel filesystem is read-only.
+        # /tmp is the writable directory.
+        audio_path = "/tmp/input.wav"
 
-audio_path = os.path.join(tempfile.gettempdir(), "input.wav")
-audio.save(audio_path)
-print("STEP 3")
+        audio.save(audio_path)
 
+        print("Audio saved:", audio_path)
+
+        # Speech to text
         text = speech_to_text(audio_path)
-        print("Recognized:", text)
-        print("STEP 4")
 
+        print("Recognized text:", text)
+
+        if not text:
+            return jsonify({
+                "error": "Could not understand the audio."
+            }), 400
+
+        # Ask LLM
         reply = ask_llm(text)
-        print("Reply:", reply)
-        print("STEP 5")
 
-        speak(reply)
-        print("Speech finished")
-        print("STEP 6")
+        print("LLM reply:", reply)
+
+        # Generate speech
+        audio_data = speak(reply)
+
+        if not audio_data:
+            return jsonify({
+                "error": "Text-to-speech failed."
+            }), 500
 
         return jsonify({
             "text": text,
             "reply": reply,
-            "audio": "/audio"
+            "audio": audio_data
         })
 
-    except Exception:
-        print(traceback.format_exc())
-        return jsonify({"error": traceback.format_exc()}), 500
+    except Exception as e:
 
+        print("CHAT ERROR:", repr(e))
 
-@import tempfile
+        return jsonify({
+            "error": str(e)
+        }), 500
 
-@app.route("/audio")
-def audio():
-    return send_file(
-        os.path.join(tempfile.gettempdir(), "output.mp3"),
-        mimetype="audio/mpeg"
-    )
 
 if __name__ == "__main__":
     app.run(debug=True)
