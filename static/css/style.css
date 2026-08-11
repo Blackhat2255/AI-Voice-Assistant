@@ -1,208 +1,604 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body{
 
-    min-height:100vh;
+/* =========================
+   BODY
+========================= */
 
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
+body {
+    min-height: 100vh;
 
     background:
-    radial-gradient(circle at top,#1b2b5c,#090b15 70%);
+        radial-gradient(
+            circle at 20% 10%,
+            #30245f 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #123b5f 0%,
+            transparent 35%
+        ),
+        #080914;
 
-    color:white;
+    color: white;
 
+    display: flex;
+    justify-content: center;
+
+    padding: 30px 15px;
 }
 
-.container{
 
-    width:90%;
-    max-width:700px;
+/* =========================
+   MAIN APP
+========================= */
 
-    padding:40px;
+.app {
+    width: 100%;
+    max-width: 900px;
 
-    border-radius:30px;
+    min-height: 90vh;
 
-    background:rgba(255,255,255,.05);
+    background: rgba(255, 255, 255, 0.04);
 
-    backdrop-filter:blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 
-    border:1px solid rgba(255,255,255,.08);
+    border-radius: 28px;
 
-    text-align:center;
-
-    box-shadow:0 20px 50px rgba(0,0,0,.45);
-
-}
-
-h1{
-
-    font-size:46px;
-
-    letter-spacing:2px;
-
-}
-
-.subtitle{
-
-    color:#a9b5d3;
-
-    margin-top:10px;
-
-    margin-bottom:40px;
-
-}
-
-.orb{
-
-    width:130px;
-
-    height:130px;
-
-    margin:0 auto 35px;
-
-    border-radius:50%;
-
-    background:linear-gradient(135deg,#00d4ff,#4f7cff);
+    backdrop-filter: blur(20px);
 
     box-shadow:
-    0 0 30px #00d4ff,
-    0 0 70px rgba(0,212,255,.5);
+        0 25px 80px rgba(0, 0, 0, 0.5);
 
-    animation:pulse 2.2s infinite;
-
+    overflow: hidden;
 }
 
-@keyframes pulse{
 
-0%{
+/* =========================
+   HEADER
+========================= */
 
-transform:scale(1);
+.header {
+    display: flex;
 
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 35px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-50%{
 
-transform:scale(1.08);
+.logo {
+    display: flex;
 
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 20px;
+
+    font-weight: 700;
 }
 
-100%{
 
-transform:scale(1);
+.logo-icon {
+    width: 35px;
+    height: 35px;
 
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #3b82f6
+    );
+
+    box-shadow:
+        0 0 20px rgba(99, 102, 241, 0.5);
 }
 
+
+.online-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    color: #a9b5d3;
 }
 
-button{
 
-    background:linear-gradient(135deg,#00c6ff,#0072ff);
+.status-dot {
+    width: 8px;
+    height: 8px;
 
-    color:white;
+    border-radius: 50%;
 
-    border:none;
+    background: #4ade80;
 
-    padding:18px 40px;
-
-    border-radius:50px;
-
-    cursor:pointer;
-
-    font-size:18px;
-
-    transition:.3s;
-
-    box-shadow:0 0 25px rgba(0,180,255,.5);
-
+    box-shadow:
+        0 0 10px #4ade80;
 }
 
-button:hover{
 
-transform:translateY(-3px);
+/* =========================
+   HERO
+========================= */
 
-box-shadow:0 0 35px rgba(0,180,255,.8);
+.hero {
+    text-align: center;
 
+    padding: 70px 30px 50px;
 }
 
-.status{
 
-    margin-top:25px;
+.eyebrow {
+    font-size: 12px;
 
-    color:#c9d6f3;
+    letter-spacing: 3px;
 
-    font-size:15px;
+    color: #8b8fa8;
 
+    margin-bottom: 15px;
 }
 
-.chat-box{
 
-    margin-top:40px;
+.hero h1 {
+    font-size: clamp(42px, 7vw, 70px);
 
-    display:flex;
+    line-height: 1.05;
 
-    flex-direction:column;
+    letter-spacing: -2px;
 
-    gap:18px;
-
+    margin-bottom: 20px;
 }
 
-.message{
 
-    padding:18px;
+.hero h1 span {
+    display: block;
 
-    border-radius:18px;
+    background: linear-gradient(
+        90deg,
+        #a78bfa,
+        #60a5fa
+    );
 
-    display:none;
-
-    animation:fade .4s ease;
-
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.user{
 
-    background:#0d6efd;
+.description {
+    max-width: 550px;
 
-    align-self:flex-end;
+    margin: auto;
 
-    text-align:left;
+    color: #9ca3b8;
 
+    font-size: 16px;
+
+    line-height: 1.7;
 }
 
-.ai{
 
-    background:#222b45;
+/* =========================
+   ASSISTANT ORB
+========================= */
 
-    align-self:flex-start;
+.assistant-area {
+    margin-top: 45px;
 
-    text-align:left;
+    display: flex;
 
+    flex-direction: column;
+
+    align-items: center;
 }
 
-@keyframes fade{
 
-from{
+.orb-wrapper {
+    width: 190px;
+    height: 190px;
 
-opacity:0;
+    position: relative;
 
-transform:translateY(15px);
+    display: flex;
 
+    justify-content: center;
+    align-items: center;
 }
 
-to{
 
-opacity:1;
+.orb {
+    width: 120px;
+    height: 120px;
 
-transform:translateY(0);
+    border-radius: 50%;
 
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #c4b5fd,
+            #6366f1 45%,
+            #2563eb 100%
+        );
+
+    box-shadow:
+        0 0 30px rgba(99, 102, 241, 0.8),
+        0 0 70px rgba(59, 130, 246, 0.35);
+
+    animation: pulse 2.5s infinite ease-in-out;
+
+    position: relative;
+
+    z-index: 2;
 }
+
+
+/* =========================
+   ORB RINGS
+========================= */
+
+.orb-ring {
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+
+.ring-one {
+    width: 155px;
+    height: 155px;
+
+    animation:
+        ringPulse 2.5s infinite ease-in-out;
+}
+
+
+.ring-two {
+    width: 185px;
+    height: 185px;
+
+    animation:
+        ringPulse 2.5s infinite ease-in-out 0.4s;
+}
+
+
+@keyframes ringPulse {
+
+    0% {
+        transform: scale(0.85);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(0.85);
+        opacity: 0.2;
+    }
+}
+
+
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    margin-top: 15px;
+
+    color: #aeb6cf;
+
+    font-size: 14px;
+
+    min-height: 20px;
+}
+
+
+/* =========================
+   MICROPHONE BUTTON
+========================= */
+
+.mic-button {
+    margin-top: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 16px 30px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #2563eb
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    box-shadow:
+        0 10px 30px rgba(79, 70, 229, 0.35);
+}
+
+
+.mic-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 40px rgba(79, 70, 229, 0.5);
+}
+
+
+.mic-button:active {
+    transform: translateY(0);
+}
+
+
+.mic-icon {
+    font-size: 18px;
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+.hint {
+    margin-top: 14px;
+
+    font-size: 12px;
+
+    color: #666b82;
+}
+
+
+/* =========================
+   CONVERSATION
+========================= */
+
+.conversation {
+    margin: 0 35px 35px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.conversation-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.conversation-header h2 {
+    font-size: 18px;
+}
+
+
+.conversation-label {
+    font-size: 11px;
+
+    color: #858aa3;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.05);
+}
+
+
+/* =========================
+   CHAT
+========================= */
+
+.chat-box {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    min-height: 80px;
+}
+
+
+.message {
+    padding: 15px 18px;
+
+    border-radius: 16px;
+
+    max-width: 75%;
+
+    line-height: 1.5;
+
+    font-size: 14px;
+
+    display: none;
+
+    animation: fade 0.4s ease;
+}
+
+
+.user {
+    align-self: flex-end;
+
+    text-align: left;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #2563eb
+        );
+
+    border-bottom-right-radius: 5px;
+}
+
+
+.ai {
+    align-self: flex-start;
+
+    text-align: left;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-bottom-left-radius: 5px;
+}
+
+
+/* =========================
+   MESSAGE ANIMATION
+========================= */
+
+@keyframes fade {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 20px 35px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+    color: #5f647b;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+
+    .app {
+        min-height: 95vh;
+
+        border-radius: 20px;
+    }
+
+
+    .header {
+        padding: 20px;
+    }
+
+
+    .hero {
+        padding: 50px 20px 40px;
+    }
+
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+
+    .conversation {
+        margin: 0 15px 20px;
+
+        padding: 18px;
+    }
+
+
+    .message {
+        max-width: 90%;
+    }
+
+
+    footer {
+        padding: 18px 20px;
+    }
 
 }

@@ -2,50 +2,136 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AI Voice Assistant</title>
+    <title>Voice AI</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-<div class="container">
+    <main class="app">
 
-    <h1>AI Voice Assistant</h1>
+        <!-- Header -->
+        <header class="header">
 
-    <p class="subtitle">
-        Your intelligent voice assistant
-    </p>
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span>Voice AI</span>
+            </div>
 
-    <div class="orb"></div>
+            <div class="online-status">
+                <span class="status-dot"></span>
+                Online
+            </div>
 
-    <button id="micButton">
-        🎤 Start Conversation
-    </button>
+        </header>
 
-    <div class="status" id="status">
 
-        Waiting for your voice...
+        <!-- Main Section -->
+        <section class="hero">
 
-    </div>
+            <p class="eyebrow">
+                AI POWERED CONVERSATION
+            </p>
 
-    <div class="chat-box">
+            <h1>
+                Talk to your
+                <span>AI Assistant.</span>
+            </h1>
 
-        <div class="message user" id="userMessage"></div>
+            <p class="description">
+                Ask anything, get intelligent answers,
+                and hear your assistant respond naturally.
+            </p>
 
-        <div class="message ai" id="aiMessage"></div>
 
-    </div>
+            <!-- Assistant Visual -->
+            <div class="assistant-area">
 
-</div>
+                <div class="orb-wrapper">
 
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+                    <div class="orb"></div>
+
+                    <div class="orb-ring ring-one"></div>
+                    <div class="orb-ring ring-two"></div>
+
+                </div>
+
+                <div class="status" id="status">
+                    Ready to listen
+                </div>
+
+            </div>
+
+
+            <!-- Microphone Button -->
+            <button id="micButton" class="mic-button">
+
+                <span class="mic-icon">🎤</span>
+
+                <span>
+                    Start Conversation
+                </span>
+
+            </button>
+
+
+            <p class="hint">
+                Click the microphone and start speaking
+            </p>
+
+        </section>
+
+
+        <!-- Conversation -->
+        <section class="conversation">
+
+            <div class="conversation-header">
+
+                <h2>Conversation</h2>
+
+                <span class="conversation-label">
+                    AI Assistant
+                </span>
+
+            </div>
+
+
+            <div class="chat-box">
+
+                <!-- User Message -->
+                <div class="message user" id="userMessage">
+
+                </div>
+
+
+                <!-- AI Message -->
+                <div class="message ai" id="aiMessage">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <span>Voice AI Assistant</span>
+
+            <span>Powered by AI</span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 
 </body>
 
